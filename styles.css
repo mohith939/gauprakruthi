@@ -319,6 +319,13 @@ body {
   z-index: 2;
   pointer-events: none;
   background: 
+    /* Bottom seam blending smoothly into Section 2 cream */
+    linear-gradient(
+      to bottom,
+      transparent 76%,
+      rgba(250, 243, 232, 0.72) 90%,
+      var(--bg-cream) 100%
+    ),
     /* Soft warm ellipse over sky area only */
     radial-gradient(
       ellipse 75% 65% at 8% 22%,
@@ -594,36 +601,26 @@ body {
 /* ==========================================================================
    SECTION 2: DISCOVER GAU PRAKRUTHI
    ========================================================================== */
+/* ==========================================================================
+   SECTION 2: DISCOVER GAU PRAKRUTHI
+   ========================================================================== */
 .discover-section {
   position: relative;
   background-color: var(--bg-cream);
-  padding: 7rem 0 9.5rem 0;
+  padding: 6rem 0 8.5rem 0;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-top: 1px solid rgba(216, 210, 197, 0.4);
 }
 
-/* Background Accents */
-.s2-accent-leaves {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 250px;
-  height: auto;
-  pointer-events: none;
-  z-index: 2;
-  opacity: 0.95;
-  filter: drop-shadow(0 4px 12px rgba(45, 55, 40, 0.08));
-}
-
+/* Background Artisanal Landscape Sketch (Clean Illustration, Zero Text) */
 .s2-accent-sketch {
   position: absolute;
   bottom: 0;
   left: 0;
   width: 100%;
-  max-height: 230px;
+  max-height: 220px;
   object-fit: cover;
   object-position: bottom center;
   pointer-events: none;
@@ -653,25 +650,24 @@ body {
   align-items: flex-start;
 }
 
-/* Eyebrow Badge (02 / DISCOVER GAU PRAKRUTHI) */
+/* Eyebrow Badge (Live HTML Text with Golden Brush Aura) */
 .discover-tag {
   position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 0.45rem 1.25rem;
-  border-radius: 999px;
-  background: linear-gradient(135deg, rgba(235, 212, 160, 0.58) 0%, rgba(214, 182, 116, 0.38) 100%);
-  border: 1px solid rgba(197, 160, 89, 0.55);
-  box-shadow: 0 2px 10px rgba(197, 160, 89, 0.16);
+  padding: 0.45rem 1.45rem;
+  border-radius: 4px 16px 4px 14px;
+  background: linear-gradient(90deg, #EFC46F 0%, #E8BA64 85%, rgba(232, 186, 100, 0.7) 100%);
+  box-shadow: 0 3px 12px rgba(232, 186, 100, 0.32);
   margin-bottom: 1.75rem;
 }
 
 .discover-tag .tag-text {
   font-family: var(--font-sans);
-  font-size: 0.76rem;
-  font-weight: 700;
+  font-size: 0.78rem;
+  font-weight: 800;
   letter-spacing: 0.16em;
-  color: #554120;
+  color: #38421E;
   text-transform: uppercase;
 }
 
@@ -749,7 +745,7 @@ body {
 }
 
 /* ==========================================================================
-   Right Column: Circular Ecosystem Constellation
+   Right Column: Circular Ecosystem Constellation (Rotating Orbit)
    ========================================================================== */
 .discover-constellation-wrap {
   display: flex;
@@ -768,35 +764,122 @@ body {
   justify-content: center;
 }
 
-/* Subtle Orbit Circle */
-.constellation-orbit {
+/* Orbit Revolving Track (Rotates the 3 Image Cards) */
+.constellation-orbit-track {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
   width: 320px;
   height: 320px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  animation: orbitRotate 36s linear infinite;
+  transform-origin: center center;
+  z-index: 2;
+}
+
+.constellation-orbit-track:hover,
+.constellation-orbit-track:hover .card-circle-frame {
+  animation-play-state: paused;
+}
+
+/* Orbit Line Boundary */
+.constellation-orbit-line {
+  position: absolute;
+  inset: 0;
   border-radius: 50%;
   border: 1.5px solid rgba(106, 122, 69, 0.42);
   pointer-events: none;
-  z-index: 1;
 }
 
-/* Center Medallion */
+/* Smooth Rotation Keyframes */
+@keyframes orbitRotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes orbitCounterRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/* Orbiting Photo Cards */
+.orbit-card {
+  position: absolute;
+  z-index: 3;
+  cursor: pointer;
+}
+
+.card-circle-frame {
+  width: 126px;
+  height: 126px;
+  border-radius: 50%;
+  border: 4px solid #FAF4EB;
+  box-shadow: 
+    0 0 0 1.5px #C5A059,
+    0 10px 24px rgba(35, 45, 25, 0.16);
+  overflow: hidden;
+  background-color: #FAF4EB;
+  animation: orbitCounterRotate 36s linear infinite;
+  transition: box-shadow 0.35s ease, transform 0.35s var(--ease-framer);
+}
+
+.card-circle-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.orbit-card:hover .card-circle-frame {
+  box-shadow: 
+    0 0 0 2px #BA4E26,
+    0 16px 36px rgba(35, 45, 25, 0.24);
+  transform: scale(1.08);
+}
+
+/* Geometry Positions on Orbit Track */
+/* 1. Living Soil: 12 o'clock (Top) */
+.orbit-card-top {
+  top: -63px;
+  left: calc(50% - 63px);
+}
+
+/* 2. Cow & Calf: 7 o'clock (Bottom-Left) */
+.orbit-card-bottom-left {
+  bottom: 8px;
+  left: -20px;
+}
+
+/* 3. Harvest Grains: 5 o'clock (Bottom-Right) */
+.orbit-card-bottom-right {
+  bottom: 8px;
+  right: -20px;
+}
+
+/* Center Medallion (Compact & With Brand Logo) */
 .constellation-center {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 168px;
-  height: 168px;
+  width: 134px;
+  height: 134px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #1E442B 0%, #13311E 100%);
   box-shadow: 
-    0 0 0 4px #FAF4EB,
-    0 0 0 5.5px #D4AF37,
-    0 14px 34px rgba(22, 54, 34, 0.28);
-  z-index: 4;
+    0 0 0 3.5px #FAF4EB,
+    0 0 0 5px #D4AF37,
+    0 12px 30px rgba(22, 54, 34, 0.28);
+  z-index: 5;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -805,11 +888,11 @@ body {
 }
 
 .constellation-center:hover {
-  transform: translate(-50%, -50%) scale(1.04);
+  transform: translate(-50%, -50%) scale(1.05);
   box-shadow: 
-    0 0 0 4px #FAF4EB,
-    0 0 0 6.5px #E2C26E,
-    0 18px 42px rgba(22, 54, 34, 0.36);
+    0 0 0 3.5px #FAF4EB,
+    0 0 0 6px #E2C26E,
+    0 16px 38px rgba(22, 54, 34, 0.36);
 }
 
 .center-seal-inner {
@@ -821,29 +904,45 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 1rem;
+  padding: 0.65rem;
   text-align: center;
 }
 
 .seal-gold-border {
   position: absolute;
-  inset: 6px;
+  inset: 5px;
   border: 1px solid rgba(226, 194, 110, 0.55);
   border-radius: 50%;
   pointer-events: none;
 }
 
-.seal-sprout-icon {
-  color: #F8E7BE;
-  margin-bottom: 0.35rem;
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.25));
+/* Seal Brand Logo */
+.seal-logo-wrap {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid #D4AF37;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  margin-bottom: 0.3rem;
+  background-color: #FAF4EB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seal-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.15);
 }
 
 .seal-brand-name {
   font-family: var(--font-serif);
-  font-size: 0.82rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   color: #FAF4EB;
   text-transform: uppercase;
   line-height: 1.15;
@@ -851,84 +950,12 @@ body {
 
 .seal-brand-sub {
   font-family: var(--font-sans);
-  font-size: 0.58rem;
+  font-size: 0.52rem;
   font-weight: 600;
   letter-spacing: 0.22em;
   color: #D6B674;
   text-transform: uppercase;
-  margin-top: 0.25rem;
-}
-
-/* Orbiting Photo Cards */
-.orbit-card {
-  position: absolute;
-  z-index: 3;
-  cursor: pointer;
-  transition: transform 0.35s var(--ease-framer), filter 0.35s ease;
-}
-
-.card-circle-frame {
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
-  border: 4px solid #FAF4EB;
-  box-shadow: 
-    0 0 0 1.5px #C5A059,
-    0 10px 26px rgba(35, 45, 25, 0.16);
-  overflow: hidden;
-  background-color: #FAF4EB;
-  transition: box-shadow 0.35s ease, transform 0.35s var(--ease-framer);
-}
-
-.card-circle-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.45s var(--ease-framer);
-}
-
-.orbit-card:hover .card-circle-frame {
-  box-shadow: 
-    0 0 0 2px #BA4E26,
-    0 16px 36px rgba(35, 45, 25, 0.24);
-  transform: scale(1.05);
-}
-
-.orbit-card:hover .card-circle-img {
-  transform: scale(1.1);
-}
-
-/* Geometry Positions on Orbit */
-/* 1. Living Soil: Top / 12 o'clock */
-.orbit-card-top {
-  top: 6px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.orbit-card-top:hover {
-  transform: translateX(-50%) translateY(-4px);
-}
-
-/* 2. Cow & Calf: Bottom-Left / 7 o'clock */
-.orbit-card-bottom-left {
-  bottom: 22px;
-  left: 12px;
-}
-
-.orbit-card-bottom-left:hover {
-  transform: translateY(-4px);
-}
-
-/* 3. Harvest Grains: Bottom-Right / 5 o'clock */
-.orbit-card-bottom-right {
-  bottom: 22px;
-  right: 12px;
-}
-
-.orbit-card-bottom-right:hover {
-  transform: translateY(-4px);
+  margin-top: 0.2rem;
 }
 
 /* Scroll Reveal Framer Interactions */
@@ -996,23 +1023,39 @@ body {
     height: 380px;
   }
 
-  .constellation-orbit {
+  .constellation-orbit-track {
     width: 280px;
     height: 280px;
   }
 
   .constellation-center {
-    width: 148px;
-    height: 148px;
+    width: 124px;
+    height: 124px;
+  }
+
+  .seal-logo-wrap {
+    width: 38px;
+    height: 38px;
   }
 
   .card-circle-frame {
-    width: 120px;
-    height: 120px;
+    width: 110px;
+    height: 110px;
   }
 
-  .s2-accent-leaves {
-    width: 200px;
+  .orbit-card-top {
+    top: -55px;
+    left: calc(50% - 55px);
+  }
+
+  .orbit-card-bottom-left {
+    bottom: 5px;
+    left: -15px;
+  }
+
+  .orbit-card-bottom-right {
+    bottom: 5px;
+    right: -15px;
   }
 }
 
@@ -1139,11 +1182,6 @@ body {
     font-size: 2.5rem;
   }
 
-  .s2-accent-leaves {
-    width: 135px;
-    opacity: 0.75;
-  }
-
   .s2-accent-sketch {
     max-height: 140px;
     opacity: 0.7;
@@ -1159,47 +1197,48 @@ body {
     height: 320px;
   }
 
-  .constellation-orbit {
-    width: 240px;
-    height: 240px;
+  .constellation-orbit-track {
+    width: 230px;
+    height: 230px;
   }
 
   .constellation-center {
-    width: 130px;
-    height: 130px;
+    width: 112px;
+    height: 112px;
   }
 
-  .card-circle-frame {
-    width: 104px;
-    height: 104px;
-  }
-
-  .seal-sprout-icon {
-    width: 22px;
-    height: 22px;
+  .seal-logo-wrap {
+    width: 34px;
+    height: 34px;
     margin-bottom: 0.2rem;
   }
 
+  .card-circle-frame {
+    width: 92px;
+    height: 92px;
+  }
+
   .seal-brand-name {
-    font-size: 0.72rem;
+    font-size: 0.65rem;
   }
 
   .seal-brand-sub {
-    font-size: 0.52rem;
+    font-size: 0.46rem;
   }
 
   .orbit-card-top {
-    top: 4px;
+    top: -46px;
+    left: calc(50% - 46px);
   }
 
   .orbit-card-bottom-left {
-    bottom: 12px;
-    left: 8px;
+    bottom: 0;
+    left: -12px;
   }
 
   .orbit-card-bottom-right {
-    bottom: 12px;
-    right: 8px;
+    bottom: 0;
+    right: -12px;
   }
 }
 
@@ -1214,31 +1253,52 @@ body {
   }
 
   .discover-constellation {
-    width: 290px;
-    height: 290px;
+    width: 280px;
+    height: 280px;
   }
 
-  .constellation-orbit {
-    width: 215px;
-    height: 215px;
+  .constellation-orbit-track {
+    width: 200px;
+    height: 200px;
   }
 
   .constellation-center {
-    width: 116px;
-    height: 116px;
+    width: 100px;
+    height: 100px;
+  }
+
+  .seal-logo-wrap {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 0.15rem;
   }
 
   .card-circle-frame {
-    width: 92px;
-    height: 92px;
+    width: 80px;
+    height: 80px;
     border-width: 3px;
   }
 
   .seal-brand-name {
-    font-size: 0.65rem;
+    font-size: 0.58rem;
   }
 
   .seal-brand-sub {
-    font-size: 0.48rem;
+    font-size: 0.42rem;
+  }
+
+  .orbit-card-top {
+    top: -40px;
+    left: calc(50% - 40px);
+  }
+
+  .orbit-card-bottom-left {
+    bottom: -5px;
+    left: -10px;
+  }
+
+  .orbit-card-bottom-right {
+    bottom: -5px;
+    right: -10px;
   }
 }
