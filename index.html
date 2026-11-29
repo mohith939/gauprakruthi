@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Gau Prakruthi Naturals - Goodness, Grown Naturally</title>
+  
+  <!-- Premium Google Fonts: Cormorant Garamond for luxury serif typography, Plus Jakarta Sans for UI & body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header / Navigation Bar matching Reference Design -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      
+      <!-- Brand Logo (Pure CSS Horizontal Lockup powered directly by logo.png) -->
+      <a href="#" class="brand-logo" aria-label="Gau Prakruthi Naturals Homepage">
+        <div class="brand-lockup">
+          <div class="emblem-frame">
+            <img src="logo.png" alt="Gau Prakruthi Emblem" class="emblem-crop">
+          </div>
+          <div class="brand-text-block">
+            <span class="brand-title">Gau Prakruthi<span class="brand-tm">TM</span></span>
+            <span class="brand-subtitle">NATURALS</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="nav-menu" id="navMenu">
+        <a href="#home" class="nav-link active">
+          <span>Home</span>
+          <span class="nav-active-pill" aria-hidden="true"></span>
+        </a>
+        <div class="nav-dropdown-item">
+          <a href="#shop" class="nav-link">
+            <span>Shop</span>
+            <svg class="dropdown-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+        <a href="#farm" class="nav-link">Our Farm</a>
+        <a href="#story" class="nav-link">Our Story</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Right Utility Actions (Search, Wishlist, Cart) -->
+      <div class="nav-utilities">
+        <span class="utility-divider" aria-hidden="true">|</span>
+        
+        <!-- Search -->
+        <button class="utility-btn" aria-label="Search products">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <!-- Wishlist -->
+        <button class="utility-btn" aria-label="Wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </button>
+
+        <!-- Cart with 0 Badge -->
+        <button class="utility-btn cart-btn" aria-label="Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge">0</span>
+        </button>
+      </div>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button class="nav-toggle" aria-label="Toggle navigation menu" id="navToggle" aria-expanded="false">
+        <span class="hamburger-bar bar-1"></span>
+        <span class="hamburger-bar bar-2"></span>
+        <span class="hamburger-bar bar-3"></span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Navigation (Hidden on Desktop) -->
+  <div class="mobile-nav-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <div class="mobile-nav-links">
+        <a href="#home" class="mobile-nav-link active">Home</a>
+        <a href="#shop" class="mobile-nav-link">Shop</a>
+        <a href="#farm" class="mobile-nav-link">Our Farm</a>
+        <a href="#story" class="mobile-nav-link">Our Story</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+      </div>
+      <div class="mobile-drawer-footer">
+        <a href="#products" class="btn btn-primary btn-mobile-cta">
+          Explore Products →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <main>
+    <section class="hero-section" id="heroSection">
+      
+      <!-- Rock-Solid Photographic Landscape Background -->
+      <div class="hero-bg-layer"></div>
+
+      <!-- Soft Natural Sky Blend (Preserves Green Crops & Sunlight) -->
+      <div class="hero-gradient-overlay"></div>
+
+      <!-- Hero Main Content -->
+      <div class="hero-container">
+        <div class="hero-content">
+          
+          <!-- Eyebrow / Kicker with Extending Divider Line -->
+          <div class="hero-eyebrow-wrap">
+            <span class="hero-eyebrow">GROWN WITH CARE • ROOTED IN TRADITION</span>
+            <span class="eyebrow-line" aria-hidden="true"></span>
+          </div>
+
+          <!-- Headline (Follows 4th Image Luxury Font Style) -->
+          <h1 class="hero-title">
+            <span class="title-line">
+              <span class="word-mask"><span class="word-reveal" style="--delay: 0.15s;">From</span></span>
+              <span class="word-mask"><span class="word-reveal" style="--delay: 0.22s;">Our</span></span>
+              <span class="word-mask"><span class="word-reveal" style="--delay: 0.30s;">Farm,</span></span>
+            </span>
+            <span class="title-line title-italic">
+              <span class="word-mask"><span class="word-reveal" style="--delay: 0.42s;">Naturally</span></span>
+              <span class="word-mask"><span class="word-reveal" style="--delay: 0.52s;">Yours.</span></span>
+            </span>
+          </h1>
+
+          <!-- Subtitle Description -->
+          <p class="hero-description">
+            From our fields and farm to your home—discover thoughtfully grown produce and traditional farm goodness, nurtured with care.
+          </p>
+
+          <!-- Action Buttons (Follows Image 4 Styling) -->
+          <div class="hero-cta-group">
+            <a href="#products" class="btn btn-primary">
+              <span>EXPLORE PRODUCTS</span>
+              <span class="arrow-icon">→</span>
+            </a>
+            <a href="#farm" class="btn btn-outline">
+              <span>DISCOVER OUR FARM</span>
+              <span class="arrow-icon">→</span>
+            </a>
+          </div>
+
+          <!-- Bottom Accent Pillar -->
+          <div class="hero-footer-accent">
+            <svg class="accent-leaf-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+            <span class="accent-text">OUR LAND &bull; OUR CATTLE &bull; OUR CARE</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Scroll Indicator from Image 3 -->
+      <a href="#farm" class="hero-scroll-indicator" aria-label="Scroll down to farm story">
+        <div class="mouse-pill">
+          <span class="mouse-dot"></span>
+        </div>
+        <svg class="scroll-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
