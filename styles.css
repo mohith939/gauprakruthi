@@ -592,6 +592,380 @@ body {
 }
 
 /* ==========================================================================
+   SECTION 2: DISCOVER GAU PRAKRUTHI
+   ========================================================================== */
+.discover-section {
+  position: relative;
+  background-color: var(--bg-cream);
+  padding: 7rem 0 9.5rem 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid rgba(216, 210, 197, 0.4);
+}
+
+/* Background Accents */
+.s2-accent-leaves {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 250px;
+  height: auto;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.95;
+  filter: drop-shadow(0 4px 12px rgba(45, 55, 40, 0.08));
+}
+
+.s2-accent-sketch {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  max-height: 230px;
+  object-fit: cover;
+  object-position: bottom center;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.85;
+  mix-blend-mode: multiply;
+}
+
+/* Content Container */
+.discover-container {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 0 4rem;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 4.5rem;
+}
+
+/* Left Column: Story Information */
+.discover-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Eyebrow Badge (02 / DISCOVER GAU PRAKRUTHI) */
+.discover-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1.25rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(235, 212, 160, 0.58) 0%, rgba(214, 182, 116, 0.38) 100%);
+  border: 1px solid rgba(197, 160, 89, 0.55);
+  box-shadow: 0 2px 10px rgba(197, 160, 89, 0.16);
+  margin-bottom: 1.75rem;
+}
+
+.discover-tag .tag-text {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #554120;
+  text-transform: uppercase;
+}
+
+/* Headline Styling */
+.discover-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 3.8vw, 3.55rem);
+  font-weight: 600;
+  line-height: 1.18;
+  color: #163622;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.015em;
+}
+
+.discover-title .title-primary {
+  display: block;
+  color: #163622;
+}
+
+.discover-title .title-secondary {
+  display: block;
+  color: #BA4E26;
+  font-style: italic;
+  font-weight: 500;
+  margin-top: 0.3rem;
+}
+
+/* Narrative Body Paragraph */
+.discover-description {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #483C32;
+  max-width: 490px;
+  margin-bottom: 2.25rem;
+  font-weight: 400;
+}
+
+/* CTA Link */
+.discover-cta-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.btn-discover-story {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #163622;
+  text-decoration: none;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid #BA4E26;
+  transition: all 0.28s var(--ease-framer);
+}
+
+.btn-discover-story .arrow-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+  color: #BA4E26;
+  transition: transform 0.25s var(--ease-framer);
+}
+
+.btn-discover-story:hover {
+  color: #BA4E26;
+  border-bottom-color: #163622;
+}
+
+.btn-discover-story:hover .arrow-icon {
+  transform: translateX(6px);
+}
+
+/* ==========================================================================
+   Right Column: Circular Ecosystem Constellation
+   ========================================================================== */
+.discover-constellation-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  width: 100%;
+}
+
+.discover-constellation {
+  position: relative;
+  width: 440px;
+  height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Subtle Orbit Circle */
+.constellation-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(106, 122, 69, 0.42);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Center Medallion */
+.constellation-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #1E442B 0%, #13311E 100%);
+  box-shadow: 
+    0 0 0 4px #FAF4EB,
+    0 0 0 5.5px #D4AF37,
+    0 14px 34px rgba(22, 54, 34, 0.28);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.35s var(--ease-framer), box-shadow 0.35s ease;
+}
+
+.constellation-center:hover {
+  transform: translate(-50%, -50%) scale(1.04);
+  box-shadow: 
+    0 0 0 4px #FAF4EB,
+    0 0 0 6.5px #E2C26E,
+    0 18px 42px rgba(22, 54, 34, 0.36);
+}
+
+.center-seal-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+}
+
+.seal-gold-border {
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(226, 194, 110, 0.55);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.seal-sprout-icon {
+  color: #F8E7BE;
+  margin-bottom: 0.35rem;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.25));
+}
+
+.seal-brand-name {
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #FAF4EB;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+.seal-brand-sub {
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #D6B674;
+  text-transform: uppercase;
+  margin-top: 0.25rem;
+}
+
+/* Orbiting Photo Cards */
+.orbit-card {
+  position: absolute;
+  z-index: 3;
+  cursor: pointer;
+  transition: transform 0.35s var(--ease-framer), filter 0.35s ease;
+}
+
+.card-circle-frame {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 4px solid #FAF4EB;
+  box-shadow: 
+    0 0 0 1.5px #C5A059,
+    0 10px 26px rgba(35, 45, 25, 0.16);
+  overflow: hidden;
+  background-color: #FAF4EB;
+  transition: box-shadow 0.35s ease, transform 0.35s var(--ease-framer);
+}
+
+.card-circle-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s var(--ease-framer);
+}
+
+.orbit-card:hover .card-circle-frame {
+  box-shadow: 
+    0 0 0 2px #BA4E26,
+    0 16px 36px rgba(35, 45, 25, 0.24);
+  transform: scale(1.05);
+}
+
+.orbit-card:hover .card-circle-img {
+  transform: scale(1.1);
+}
+
+/* Geometry Positions on Orbit */
+/* 1. Living Soil: Top / 12 o'clock */
+.orbit-card-top {
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.orbit-card-top:hover {
+  transform: translateX(-50%) translateY(-4px);
+}
+
+/* 2. Cow & Calf: Bottom-Left / 7 o'clock */
+.orbit-card-bottom-left {
+  bottom: 22px;
+  left: 12px;
+}
+
+.orbit-card-bottom-left:hover {
+  transform: translateY(-4px);
+}
+
+/* 3. Harvest Grains: Bottom-Right / 5 o'clock */
+.orbit-card-bottom-right {
+  bottom: 22px;
+  right: 12px;
+}
+
+.orbit-card-bottom-right:hover {
+  transform: translateY(-4px);
+}
+
+/* Scroll Reveal Framer Interactions */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.constellation-reveal {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.constellation-reveal.revealed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll,
+  .constellation-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
    Responsive Architecture
    ========================================================================== */
 @media (max-width: 1024px) {
@@ -609,6 +983,36 @@ body {
 
   .hero-title {
     font-size: 3.5rem;
+  }
+
+  /* Section 2 Discover */
+  .discover-container {
+    padding: 0 2.5rem;
+    gap: 3rem;
+  }
+
+  .discover-constellation {
+    width: 380px;
+    height: 380px;
+  }
+
+  .constellation-orbit {
+    width: 280px;
+    height: 280px;
+  }
+
+  .constellation-center {
+    width: 148px;
+    height: 148px;
+  }
+
+  .card-circle-frame {
+    width: 120px;
+    height: 120px;
+  }
+
+  .s2-accent-leaves {
+    width: 200px;
   }
 }
 
@@ -714,5 +1118,127 @@ body {
 
   .hero-scroll-indicator {
     display: none;
+  }
+
+  /* Section 2 Discover Responsive */
+  .discover-section {
+    padding: 4.5rem 0 6rem 0;
+  }
+
+  .discover-container {
+    grid-template-columns: 1fr;
+    padding: 0 1.5rem;
+    gap: 3rem;
+  }
+
+  .discover-content {
+    align-items: flex-start;
+  }
+
+  .discover-title {
+    font-size: 2.5rem;
+  }
+
+  .s2-accent-leaves {
+    width: 135px;
+    opacity: 0.75;
+  }
+
+  .s2-accent-sketch {
+    max-height: 140px;
+    opacity: 0.7;
+  }
+
+  .discover-constellation-wrap {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  .discover-constellation {
+    width: 320px;
+    height: 320px;
+  }
+
+  .constellation-orbit {
+    width: 240px;
+    height: 240px;
+  }
+
+  .constellation-center {
+    width: 130px;
+    height: 130px;
+  }
+
+  .card-circle-frame {
+    width: 104px;
+    height: 104px;
+  }
+
+  .seal-sprout-icon {
+    width: 22px;
+    height: 22px;
+    margin-bottom: 0.2rem;
+  }
+
+  .seal-brand-name {
+    font-size: 0.72rem;
+  }
+
+  .seal-brand-sub {
+    font-size: 0.52rem;
+  }
+
+  .orbit-card-top {
+    top: 4px;
+  }
+
+  .orbit-card-bottom-left {
+    bottom: 12px;
+    left: 8px;
+  }
+
+  .orbit-card-bottom-right {
+    bottom: 12px;
+    right: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .discover-title {
+    font-size: 2.15rem;
+  }
+
+  .discover-description {
+    font-size: 0.98rem;
+    line-height: 1.7;
+  }
+
+  .discover-constellation {
+    width: 290px;
+    height: 290px;
+  }
+
+  .constellation-orbit {
+    width: 215px;
+    height: 215px;
+  }
+
+  .constellation-center {
+    width: 116px;
+    height: 116px;
+  }
+
+  .card-circle-frame {
+    width: 92px;
+    height: 92px;
+    border-width: 3px;
+  }
+
+  .seal-brand-name {
+    font-size: 0.65rem;
+  }
+
+  .seal-brand-sub {
+    font-size: 0.48rem;
   }
 }
