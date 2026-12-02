@@ -1,0 +1,1142 @@
+/* ==========================================================================
+   Gau Prakruthi Naturals — Contact Us Page
+   ========================================================================== */
+
+.contact-hero-section {
+  --contact-cream: #FAF3E6;
+  --contact-green: #173D29;
+  --contact-green-deep: #102B1D;
+  --contact-terracotta: #A5532E;
+  --contact-charcoal: #3F372E;
+  --contact-gold: #C4A36B;
+
+  position: relative;
+  width: 100%;
+  min-height: clamp(540px, 78vh, 720px);
+  display: flex;
+  align-items: center;
+  background-color: var(--contact-cream);
+  overflow: hidden;
+}
+
+.contact-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.contact-hero-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  display: block;
+}
+
+.contact-hero-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(250, 243, 230, 0.96) 0%,
+    rgba(250, 243, 230, 0.90) 38%,
+    rgba(250, 243, 230, 0.45) 58%,
+    rgba(250, 243, 230, 0.0) 78%
+  );
+}
+
+.contact-hero-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: clamp(3.5rem, 6vw, 5.5rem) clamp(1.5rem, 5vw, 4.75rem);
+}
+
+.contact-hero-content {
+  max-width: 560px;
+}
+
+.contact-eyebrow-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.95rem;
+  margin-bottom: 1.1rem;
+}
+
+.contact-eyebrow,
+.reach-eyebrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1.45rem;
+  border-radius: 4px 16px 4px 14px;
+  background: linear-gradient(90deg, #EFC46F 0%, #E8BA64 85%, rgba(232, 186, 100, 0.7) 100%);
+  box-shadow: 0 3px 12px rgba(232, 186, 100, 0.32);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #38421E;
+}
+
+.contact-eyebrow-line,
+.reach-eyebrow-line {
+  display: none;
+}
+
+.contact-hero-heading {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(2.75rem, 4.8vw, 4.45rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: var(--contact-green);
+  margin-bottom: 1.15rem;
+}
+
+.contact-heading-accent {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--contact-terracotta);
+}
+
+.contact-hero-desc {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(0.98rem, 1.12vw, 1.08rem);
+  line-height: 1.62;
+  color: var(--contact-charcoal);
+  margin-bottom: 2rem;
+}
+
+/* 4 Quick Contact Channels */
+.contact-channels-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.85rem, 2vw, 1.5rem);
+  margin-bottom: 2.25rem;
+}
+
+.contact-channel-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--contact-green);
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.contact-channel-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: rgba(244, 231, 209, 0.92);
+  border: 1px solid rgba(196, 163, 107, 0.35);
+  color: var(--contact-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.contact-channel-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.contact-channel-item:nth-child(5) .contact-channel-icon,
+.contact-channel-item:nth-child(7) .contact-channel-icon {
+  color: var(--contact-terracotta);
+}
+
+.contact-channel-label {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--contact-green);
+  white-space: nowrap;
+}
+
+.contact-channel-item:hover {
+  transform: translateY(-2px);
+}
+
+.contact-channel-item:hover .contact-channel-icon {
+  background-color: var(--contact-green);
+  border-color: var(--contact-green);
+  color: #FFFFFF;
+}
+
+.contact-channel-divider {
+  display: inline-block;
+  width: 1px;
+  height: 52px;
+  background-color: rgba(196, 163, 107, 0.45);
+  flex-shrink: 0;
+}
+
+/* Buttons */
+.contact-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.contact-btn-primary {
+  appearance: none;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.92rem 1.7rem;
+  border-radius: 8px;
+  background-color: var(--contact-green);
+  color: #FFFFFF;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.contact-btn-arrow {
+  transition: transform 0.25s ease;
+}
+
+.contact-btn-primary:hover {
+  background-color: var(--contact-green-deep);
+  transform: translateY(-1px);
+}
+
+.contact-btn-primary:hover .contact-btn-arrow {
+  transform: translateX(4px);
+}
+
+.contact-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.88rem 1.45rem;
+  border-radius: 8px;
+  border: 1px solid rgba(23, 61, 41, 0.35);
+  background-color: rgba(250, 243, 230, 0.65);
+  color: var(--contact-green);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.contact-btn-outline svg {
+  color: var(--contact-terracotta);
+}
+
+.contact-btn-outline:hover {
+  border-color: var(--contact-green);
+  background-color: #FFFFFF;
+}
+
+/* ==========================================================================
+   Section 2: A Few Ways to Reach Us (Animated Editorial Band)
+   ========================================================================== */
+.reach-section {
+  --reach-cream: #FAF3E6;
+  --reach-green: #173D29;
+  --reach-terracotta: #A5532E;
+  --reach-gold: #C4A36B;
+  --reach-body: #4A4035;
+  --reach-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  width: 100%;
+  background-color: var(--reach-cream);
+  padding: clamp(4rem, 7vw, 6.25rem) clamp(1.5rem, 5vw, 4.75rem);
+  border-top: 1px solid rgba(196, 163, 107, 0.25);
+  overflow: hidden;
+}
+
+.reach-container {
+  width: 100%;
+  max-width: 1260px;
+  margin: 0 auto;
+}
+
+.reach-intro {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto clamp(2.5rem, 4.5vw, 3.75rem);
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s var(--reach-ease), transform 0.75s var(--reach-ease);
+}
+
+.reach-section.is-visible .reach-intro {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reach-eyebrow-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 0.55rem;
+}
+
+.reach-heading {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(2.25rem, 4vw, 3.45rem);
+  font-weight: 600;
+  line-height: 1.08;
+  color: var(--reach-green);
+  margin-bottom: 0.65rem;
+}
+
+.reach-subtitle {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(0.92rem, 1.05vw, 1.02rem);
+  color: var(--reach-body);
+  margin-bottom: 1.15rem;
+}
+
+.reach-leaf-divider {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.reach-leaf-rule {
+  display: inline-block;
+  width: 72px;
+  height: 1px;
+  background-color: rgba(196, 163, 107, 0.55);
+}
+
+.reach-leaf-icon {
+  color: var(--reach-terracotta);
+}
+
+/* 3-Column Grid */
+.reach-grid {
+  display: grid;
+  grid-template-columns: minmax(210px, 0.85fr) minmax(240px, 0.8fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.reach-quote-col {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s var(--reach-ease) 0.14s, transform 0.75s var(--reach-ease) 0.14s;
+}
+
+.reach-section.is-visible .reach-quote-col {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reach-quote-title {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(2.1rem, 3.1vw, 2.95rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--reach-green);
+  margin-bottom: 0.35rem;
+}
+
+.reach-quote-accent {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--reach-terracotta);
+}
+
+.reach-underline-svg {
+  width: 195px;
+  height: 20px;
+  display: block;
+}
+
+.reach-underline-path {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  transition: stroke-dashoffset 0.9s var(--reach-ease) 0.4s;
+}
+
+.reach-section.is-visible .reach-underline-path {
+  stroke-dashoffset: 0;
+}
+
+/* Center Portrait */
+.reach-portrait-col {
+  display: flex;
+  justify-content: center;
+}
+
+.reach-portrait-frame {
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 3 / 4.15;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #E7D8BE;
+  box-shadow: 0 20px 44px rgba(23, 61, 41, 0.12);
+  opacity: 0;
+  clip-path: inset(16% 0 0 0);
+  transform: translateY(16px);
+  transition:
+    opacity 0.8s var(--reach-ease) 0.18s,
+    clip-path 0.95s var(--reach-ease) 0.18s,
+    transform 0.9s var(--reach-ease) 0.18s;
+}
+
+.reach-section.is-visible .reach-portrait-frame {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  transform: translateY(0);
+}
+
+.reach-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transform: scale(1.06);
+  transition: transform 1.2s var(--reach-ease) 0.18s;
+}
+
+.reach-section.is-visible .reach-portrait-img {
+  transform: scale(1);
+}
+
+/* Right Contact Rows */
+.reach-list-col {
+  padding-left: clamp(1.25rem, 3vw, 2.5rem);
+  border-left: 1px solid rgba(196, 163, 107, 0.45);
+}
+
+.reach-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.reach-row {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  padding: 1.1rem 0.4rem;
+  border-bottom: 1px solid rgba(196, 163, 107, 0.35);
+  text-decoration: none;
+  color: var(--reach-green);
+  opacity: 0;
+  transform: translateX(16px);
+  transition:
+    opacity 0.6s var(--reach-ease) var(--row-delay, 0.3s),
+    transform 0.65s var(--reach-ease) var(--row-delay, 0.3s),
+    background-color 0.25s ease;
+}
+
+.reach-section.is-visible .reach-row {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reach-row:hover {
+  background-color: rgba(255, 252, 246, 0.55);
+}
+
+.reach-row-icon {
+  width: 26px;
+  height: 26px;
+  color: var(--reach-green);
+  flex-shrink: 0;
+  display: inline-flex;
+}
+
+.reach-row-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.reach-row-vsep {
+  display: inline-block;
+  width: 1px;
+  height: 30px;
+  background-color: rgba(196, 163, 107, 0.55);
+  flex-shrink: 0;
+}
+
+.reach-row-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.reach-row-title {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1.25rem, 1.55vw, 1.48rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--reach-green);
+}
+
+.reach-row-sub {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.84rem;
+  color: var(--reach-body);
+}
+
+.reach-row-arrow {
+  color: var(--reach-terracotta);
+  font-size: 1.1rem;
+  transition: transform 0.25s var(--reach-ease);
+}
+
+.reach-row:hover .reach-row-arrow {
+  transform: translateX(5px);
+}
+
+.reach-footer-prompt {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.35rem;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.88rem;
+  color: var(--reach-body);
+}
+
+.reach-footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--reach-terracotta);
+  font-weight: 600;
+  text-decoration: none;
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid var(--reach-terracotta);
+  transition: opacity 0.2s ease;
+}
+
+.reach-footer-link:hover {
+  opacity: 0.8;
+}
+
+@media (max-width: 960px) {
+  .reach-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .reach-quote-col {
+    text-align: center;
+  }
+
+  .reach-underline-svg {
+    margin: 0 auto;
+  }
+
+  .reach-list-col {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* ==========================================================================
+   Message Form Section (2-Column Editorial + Bottom-Left Bowl)
+   ========================================================================== */
+.contact-form-section {
+  position: relative;
+  background-color: #FAF3E6;
+  padding: clamp(4rem, 7vw, 6rem) clamp(1.5rem, 5vw, 4.75rem) clamp(4.5rem, 8vw, 6.5rem);
+  border-top: 1px solid rgba(196, 163, 107, 0.28);
+  overflow: hidden;
+}
+
+.contact-form-bowl-decor {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: clamp(250px, 30vw, 430px);
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.contact-form-shell {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.contact-form-left {
+  padding-bottom: clamp(2rem, 12vw, 9.5rem);
+}
+
+.contact-form-title {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(2.45rem, 4.2vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.04;
+  color: #173D29;
+  margin: 0.45rem 0 1rem;
+}
+
+.contact-form-title .contact-heading-accent {
+  color: #A5532E;
+  font-style: italic;
+}
+
+.contact-form-sub {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: #4A4035;
+  max-width: 42ch;
+  margin-bottom: 2rem;
+}
+
+.contact-highlights-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.contact-highlight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.contact-highlight-icon {
+  width: 26px;
+  height: 26px;
+  color: #A5532E;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.contact-highlight-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.contact-highlight-title {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.22rem;
+  font-weight: 600;
+  color: #173D29;
+  line-height: 1.2;
+}
+
+.contact-highlight-desc {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.84rem;
+  color: #5D5245;
+}
+
+/* Elevated Form Card */
+.contact-form-card {
+  background-color: rgba(255, 252, 246, 0.88);
+  border: 1px solid rgba(196, 163, 107, 0.35);
+  border-radius: 18px;
+  padding: clamp(1.5rem, 3.2vw, 2.5rem);
+  box-shadow: 0 22px 52px rgba(23, 61, 41, 0.08);
+}
+
+.contact-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.35rem;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.contact-field-full {
+  grid-column: 1 / -1;
+}
+
+.contact-field label {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #173D29;
+}
+
+.contact-field .req {
+  color: #A5532E;
+}
+
+.contact-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.contact-input-icon {
+  position: absolute;
+  left: 0.9rem;
+  width: 17px;
+  height: 17px;
+  color: #6B6052;
+  pointer-events: none;
+  display: inline-flex;
+}
+
+.contact-input-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.contact-textarea-wrap .contact-input-icon {
+  top: 0.95rem;
+}
+
+.contact-field input,
+.contact-field select,
+.contact-field textarea {
+  width: 100%;
+  padding: 0.82rem 0.85rem 0.82rem 2.45rem;
+  border-radius: 8px;
+  border: 1px solid rgba(23, 61, 41, 0.22);
+  background-color: rgba(250, 243, 230, 0.45);
+  color: #173D29;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.86rem;
+  outline: none;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.contact-field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.2rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23173D29' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  cursor: pointer;
+}
+
+.contact-field input:focus,
+.contact-field select:focus,
+.contact-field textarea:focus {
+  border-color: #173D29;
+  background-color: #FFFFFF;
+}
+
+.contact-char-count {
+  text-align: right;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.75rem;
+  color: #6B6052;
+}
+
+.contact-form-submit-row {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.contact-submit-full {
+  appearance: none;
+  border: 0;
+  width: 100%;
+  height: 48px;
+  border-radius: 8px;
+  background-color: #173D29;
+  color: #FFFFFF;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.92rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.contact-submit-full:hover {
+  background-color: #102B1D;
+  transform: translateY(-1px);
+}
+
+.contact-safe-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.76rem;
+  color: #6B6052;
+  text-align: center;
+}
+
+.contact-safe-note svg {
+  color: #A5532E;
+  flex-shrink: 0;
+}
+
+.contact-form-status {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #173D29;
+  text-align: center;
+}
+
+.contact-form-status.is-error {
+  color: #A5532E;
+}
+
+@media (max-width: 960px) {
+  .contact-form-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form-left {
+    padding-bottom: 0;
+  }
+
+  .contact-form-bowl-decor {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    display: block;
+    margin: 2rem auto 0;
+    width: 240px;
+    order: 3;
+  }
+
+  .contact-form-section {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 3rem;
+  }
+}
+
+/* ==========================================================================
+   Section 4: Come Closer to Our Roots (Farm Visit & Map)
+   ========================================================================== */
+.farm-visit-section {
+  --farm-cream: #FAF3E6;
+  --farm-green: #173D29;
+  --farm-green-hover: #102B1D;
+  --farm-terracotta: #A5532E;
+  --farm-gold: #C4A36B;
+  --farm-body: #4A4035;
+  --farm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  width: 100%;
+  background-color: var(--farm-cream);
+  padding: clamp(4rem, 7vw, 6.25rem) clamp(1.5rem, 5vw, 4.75rem);
+  border-top: 1px solid rgba(196, 163, 107, 0.28);
+  overflow: hidden;
+}
+
+.farm-visit-container {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.farm-visit-left {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.75s var(--farm-ease), transform 0.8s var(--farm-ease);
+}
+
+.farm-visit-section.is-visible .farm-visit-left {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.farm-visit-heading {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(2.45rem, 4.3vw, 3.85rem);
+  font-weight: 600;
+  line-height: 1.04;
+  color: var(--farm-green);
+  margin: 0.45rem 0 1.1rem;
+}
+
+.farm-visit-heading .contact-heading-accent {
+  color: var(--farm-terracotta);
+  font-style: italic;
+}
+
+.farm-visit-desc {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--farm-body);
+  max-width: 44ch;
+  margin-bottom: 2rem;
+}
+
+.farm-visit-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  margin-bottom: 2.25rem;
+}
+
+.farm-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.farm-detail-icon {
+  width: 26px;
+  height: 26px;
+  color: var(--farm-green);
+  flex-shrink: 0;
+  display: inline-flex;
+}
+
+.farm-detail-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.farm-detail-sep {
+  display: inline-block;
+  width: 1px;
+  height: 36px;
+  background-color: rgba(196, 163, 107, 0.55);
+  flex-shrink: 0;
+}
+
+.farm-detail-title {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: var(--farm-green);
+  line-height: 1.15;
+  margin-bottom: 0.15rem;
+}
+
+.farm-detail-text {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.86rem;
+  color: var(--farm-body);
+}
+
+.farm-directions-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.92rem 1.65rem;
+  border-radius: 8px;
+  background-color: var(--farm-green);
+  color: #FFFFFF;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.farm-btn-sep {
+  display: inline-block;
+  width: 1px;
+  height: 16px;
+  background-color: rgba(255, 255, 255, 0.28);
+}
+
+.farm-directions-btn:hover {
+  background-color: var(--farm-green-hover);
+  transform: translateY(-1px);
+}
+
+.farm-directions-btn:hover .contact-btn-arrow {
+  transform: translateX(4px);
+}
+
+/* Right Column: Photo + Map & Note */
+.farm-visit-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s var(--farm-ease) 0.14s, transform 0.85s var(--farm-ease) 0.14s;
+}
+
+.farm-visit-section.is-visible .farm-visit-right {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.farm-photo-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9.8;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #E7D8BE;
+  box-shadow: 0 20px 44px rgba(23, 61, 41, 0.12);
+}
+
+.farm-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.04);
+  transition: transform 1.2s var(--farm-ease) 0.15s;
+}
+
+.farm-visit-section.is-visible .farm-photo-img {
+  transform: scale(1);
+}
+
+.farm-bottom-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.75fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.farm-map-card {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(196, 163, 107, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.farm-map-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(23, 61, 41, 0.1);
+}
+
+.farm-map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.farm-glimpse-note {
+  padding-left: 1.25rem;
+  border-left: 1px solid rgba(196, 163, 107, 0.45);
+}
+
+.farm-glimpse-leaf {
+  color: var(--farm-terracotta);
+  margin-bottom: 0.45rem;
+}
+
+.farm-glimpse-text {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-style: italic;
+  font-size: 1.28rem;
+  line-height: 1.25;
+  color: var(--farm-green);
+  margin-bottom: 0.75rem;
+}
+
+.farm-glimpse-rule {
+  display: block;
+  width: 34px;
+  height: 1.5px;
+  background-color: var(--farm-terracotta);
+}
+
+@media (max-width: 960px) {
+  .farm-visit-container {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .farm-bottom-row {
+    grid-template-columns: 1fr;
+  }
+
+  .farm-glimpse-note {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* ==========================================================================
+   Mobile Responsive (<= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .contact-hero-section {
+    min-height: auto;
+    align-items: flex-start;
+  }
+
+  .contact-hero-bg-img {
+    object-position: 72% top;
+  }
+
+  .contact-hero-veil {
+    background: linear-gradient(
+      180deg,
+      rgba(250, 243, 230, 0.94) 0%,
+      rgba(250, 243, 230, 0.88) 55%,
+      rgba(250, 243, 230, 0.65) 100%
+    );
+  }
+
+  .contact-hero-container {
+    padding: 3rem 1.25rem 3.25rem;
+  }
+
+  .contact-channels-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .contact-channel-divider {
+    display: none;
+  }
+
+  .contact-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contact-btn-primary,
+  .contact-btn-outline {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .contact-form-grid {
+    grid-template-columns: 1fr;
+  }
+}

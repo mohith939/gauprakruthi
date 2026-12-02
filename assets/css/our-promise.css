@@ -1,0 +1,543 @@
+/* ==========================================================================
+   Gau Prakruthi Naturals — Section: Our Promise
+   Scroll-Driven 3-Position Editorial Storytelling & Information Strip
+   ========================================================================== */
+
+.promise-section {
+  --promise-ivory: #F7EFE2;
+  --promise-ivory-deep: #EFE3CE;
+  --promise-forest: #1F381C;
+  --promise-terracotta: #A4532E;
+  --promise-gold: #C4A36B;
+  --promise-body: #4A4035;
+  --promise-muted: #6E6254;
+  --promise-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  width: 100%;
+  background-color: var(--promise-ivory);
+  color: var(--promise-body);
+}
+
+/* ==========================================================================
+   Scroll-Driven Sticky Track
+   ========================================================================== */
+.promise-scroll-track {
+  position: relative;
+  width: 100%;
+  height: 300vh;
+}
+
+.promise-sticky-viewport {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+/* Shared Background (ourpromisebg.png) */
+.promise-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.promise-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  display: block;
+}
+
+.promise-bg-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(247, 239, 226, 0.04) 0%,
+    rgba(247, 239, 226, 0.35) 24%,
+    rgba(247, 239, 226, 0.78) 42%,
+    rgba(247, 239, 226, 0.90) 100%
+  );
+}
+
+/* Editorial Container positioned in the open right/center ivory canvas */
+.promise-container {
+  position: relative;
+  z-index: 2;
+  width: min(74%, 1040px);
+  margin-left: auto;
+  margin-right: clamp(1.5rem, 5vw, 5rem);
+  padding: clamp(1.25rem, 3vh, 2.5rem) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.5rem, 3.2vh, 2.65rem);
+}
+
+/* ==========================================================================
+   Section Introduction
+   ========================================================================== */
+.promise-intro {
+  text-align: center;
+  max-width: 640px;
+}
+
+.promise-eyebrow-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.promise-eyebrow-line {
+  display: none;
+}
+
+.promise-eyebrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1.45rem;
+  border-radius: 4px 16px 4px 14px;
+  background: linear-gradient(90deg, #EFC46F 0%, #E8BA64 85%, rgba(232, 186, 100, 0.7) 100%);
+  box-shadow: 0 3px 12px rgba(232, 186, 100, 0.32);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #38421E;
+}
+
+.promise-heading {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(2.1rem, 3.8vw, 3.45rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  color: var(--promise-forest);
+  margin-bottom: 0.75rem;
+}
+
+.promise-heading-accent {
+  display: block;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--promise-terracotta);
+}
+
+.promise-lead {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(0.88rem, 1.05vw, 1rem);
+  line-height: 1.6;
+  color: var(--promise-body);
+  max-width: 54ch;
+  margin: 0 auto;
+}
+
+/* Mobile-only stepper hidden on desktop */
+.promise-mobile-stepper {
+  display: none;
+}
+
+/* ==========================================================================
+   3-Position Sequential Triptych (Desktop & Tablet)
+   ========================================================================== */
+.promise-triptych {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3.2vw, 3rem);
+  align-items: start;
+}
+
+/* Curved Connecting Line Behind Arches */
+.promise-connector-svg {
+  position: absolute;
+  top: 130px;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.promise-connector-progress {
+  transition: stroke-dashoffset 0.1s linear;
+}
+
+/* Individual Stage Column (01, 02, 03) */
+.promise-stage-col {
+  --reveal: 0;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.promise-col-num-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 0.9rem;
+  opacity: calc(0.28 + var(--reveal) * 0.72);
+  transform: translateY(calc((1 - var(--reveal)) * 8px));
+  transition: opacity 0.25s ease;
+}
+
+.promise-col-num {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--promise-forest);
+}
+
+.promise-col-underline {
+  display: block;
+  width: 24px;
+  height: 1px;
+  background-color: var(--promise-terracotta);
+  opacity: 0.75;
+}
+
+/* Arch Visual Frame */
+.promise-arch-frame {
+  position: relative;
+  width: 100%;
+  max-width: 245px;
+  aspect-ratio: 1 / 1.06;
+  border-radius: 999px 999px 14px 14px;
+  overflow: hidden;
+  background-color: rgba(239, 227, 206, 0.55);
+  box-shadow:
+    0 18px 42px rgba(31, 56, 28, calc(0.04 + var(--reveal) * 0.08)),
+    0 0 0 1px rgba(196, 163, 107, 0.35);
+  margin-bottom: 1.15rem;
+}
+
+.promise-arch-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  opacity: var(--reveal);
+  transform: scale(calc(1.07 - var(--reveal) * 0.07));
+  clip-path: inset(calc((1 - var(--reveal)) * 100%) 0 0 0);
+  will-change: opacity, transform, clip-path;
+}
+
+/* Stage Copy Below Each Arch */
+.promise-col-copy {
+  opacity: var(--reveal);
+  transform: translateY(calc((1 - var(--reveal)) * 14px));
+  will-change: opacity, transform;
+}
+
+.promise-stage-title {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1.32rem, 1.75vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--promise-forest);
+  margin-bottom: 0.45rem;
+}
+
+.promise-stage-desc {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(0.82rem, 0.95vw, 0.92rem);
+  line-height: 1.55;
+  color: var(--promise-body);
+  max-width: 28ch;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   Information Strip Below (Released After Sticky Section)
+   ========================================================================== */
+.promise-pillars-strip {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  background-color: var(--promise-ivory);
+  border-top: 1px solid rgba(196, 163, 107, 0.42);
+  border-bottom: 1px solid rgba(196, 163, 107, 0.32);
+  padding: clamp(1.65rem, 3vw, 2.35rem) clamp(1.25rem, 5vw, 4rem);
+}
+
+.promise-pillars-inner {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.25rem, 4vw, 3.25rem);
+}
+
+.promise-pillar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: var(--promise-forest);
+}
+
+.promise-pillar-icon {
+  width: 26px;
+  height: 26px;
+  color: var(--promise-forest);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.promise-pillar-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.promise-pillar-label {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1.08rem, 1.3vw, 1.24rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--promise-forest);
+  white-space: nowrap;
+}
+
+.promise-pillar-divider {
+  display: inline-block;
+  width: 1px;
+  height: 26px;
+  background-color: rgba(196, 163, 107, 0.55);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Tablet Adjustments
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .promise-container {
+    width: 82%;
+    margin-right: 2.5rem;
+  }
+
+  .promise-triptych {
+    gap: 1.35rem;
+  }
+
+  .promise-arch-frame {
+    max-width: 205px;
+  }
+}
+
+/* ==========================================================================
+   Mobile Dedicated Layout (<= 768px)
+   One image at a time + stage number, heading & description below
+   ========================================================================== */
+@media (max-width: 768px) {
+  .promise-scroll-track {
+    height: 215vh;
+  }
+
+  .promise-bg-img {
+    object-position: left top;
+    opacity: 0.3;
+  }
+
+  .promise-bg-veil {
+    background: linear-gradient(
+      180deg,
+      rgba(247, 239, 226, 0.72) 0%,
+      rgba(247, 239, 226, 0.94) 36%,
+      rgba(247, 239, 226, 0.98) 100%
+    );
+  }
+
+  .promise-container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem;
+    gap: 1.05rem;
+  }
+
+  .promise-heading {
+    font-size: 1.95rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .promise-lead {
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  /* Compact Mobile Stepper */
+  .promise-mobile-stepper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 180px;
+    margin: 0.15rem auto 0.25rem;
+  }
+
+  .promise-mobile-rail {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 50%;
+    height: 1.5px;
+    transform: translateY(-50%);
+    background-color: rgba(196, 163, 107, 0.45);
+    z-index: 0;
+  }
+
+  .promise-mobile-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: var(--promise-terracotta);
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+
+  .promise-mobile-node {
+    position: relative;
+    z-index: 1;
+    appearance: none;
+    background: transparent;
+    border: 0;
+    padding: 0.35rem;
+    cursor: pointer;
+  }
+
+  .promise-mobile-dot {
+    display: block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background-color: var(--promise-ivory);
+    border: 1.5px solid rgba(164, 83, 46, 0.55);
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .promise-mobile-node.is-passed .promise-mobile-dot,
+  .promise-mobile-node.is-active .promise-mobile-dot {
+    background-color: var(--promise-terracotta);
+    border-color: var(--promise-terracotta);
+  }
+
+  .promise-mobile-node.is-active .promise-mobile-dot {
+    transform: scale(1.2);
+    box-shadow: 0 0 0 4px rgba(164, 83, 46, 0.16);
+  }
+
+  /* Single-stage stacked triptych on mobile */
+  .promise-connector-svg {
+    display: none;
+  }
+
+  .promise-triptych {
+    display: grid;
+    grid-template-columns: 1fr;
+    position: relative;
+  }
+
+  .promise-stage-col {
+    grid-area: 1 / 1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s var(--promise-ease);
+  }
+
+  .promise-stage-col.is-active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .promise-col-num-wrap {
+    margin-bottom: 0.55rem;
+    opacity: 1;
+    transform: none;
+  }
+
+  .promise-arch-frame {
+    max-width: 215px;
+    aspect-ratio: 1 / 1.04;
+    margin-bottom: 0.9rem;
+  }
+
+  .promise-stage-col.is-active .promise-arch-img {
+    opacity: 1;
+    transform: scale(1);
+    clip-path: inset(0 0 0 0);
+  }
+
+  .promise-stage-col.is-active .promise-col-copy {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .promise-stage-title {
+    font-size: 1.5rem;
+  }
+
+  .promise-stage-desc {
+    font-size: 0.88rem;
+  }
+
+  .promise-pillars-inner {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .promise-pillar-divider {
+    width: 48px;
+    height: 1px;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Accessibility
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .promise-scroll-track {
+    height: auto;
+  }
+
+  .promise-sticky-viewport {
+    position: relative;
+    height: auto;
+    padding: 3rem 0;
+  }
+
+  .promise-stage-col {
+    --reveal: 1 !important;
+    opacity: 1 !important;
+  }
+
+  .promise-arch-img,
+  .promise-col-copy {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+}

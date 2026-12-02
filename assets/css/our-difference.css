@@ -1,0 +1,520 @@
+/* ==========================================================================
+   Gau Prakruthi Naturals — Section: The Gau Prakruthi Difference
+   Pinned GSAP ScrollTrigger Editorial Experience
+   ========================================================================== */
+
+.difference-section {
+  --diff-cream: #FAF3E6;
+  --diff-forest: #153D28;
+  --diff-terracotta: #A4532E;
+  --diff-gold: #C4A36B;
+  --diff-muted: #554B3F;
+  --diff-hairline: rgba(21, 61, 40, 0.16);
+
+  position: relative;
+  width: 100%;
+  background-color: var(--diff-cream);
+  color: var(--diff-forest);
+}
+
+.difference-scroll-track {
+  position: relative;
+  width: 100%;
+  height: 280vh;
+}
+
+.difference-pin-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.difference-shell {
+  width: 100%;
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: clamp(2rem, 4vh, 3.25rem) clamp(1.5rem, 4.5vw, 4.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.35rem, 2.8vh, 2.25rem);
+}
+
+/* ==========================================================================
+   Top Header Split
+   ========================================================================== */
+.difference-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.difference-header-left {
+  padding-left: clamp(0rem, 3.2vw, 3rem);
+}
+
+.difference-eyebrow-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 0.35rem;
+}
+
+.difference-eyebrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1.45rem;
+  border-radius: 4px 16px 4px 14px;
+  background: linear-gradient(90deg, #EFC46F 0%, #E8BA64 85%, rgba(232, 186, 100, 0.7) 100%);
+  box-shadow: 0 3px 12px rgba(232, 186, 100, 0.32);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #38421E;
+}
+
+.difference-eyebrow-line {
+  display: none;
+}
+
+.difference-main-title {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(2rem, 3.2vw, 2.95rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--diff-forest);
+}
+
+.difference-header-right {
+  max-width: 440px;
+  padding-left: 1.65rem;
+  border-left: 1px solid rgba(196, 163, 107, 0.55);
+}
+
+.difference-header-quote {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.35vw, 1.24rem);
+  line-height: 1.42;
+  color: var(--diff-forest);
+}
+
+/* ==========================================================================
+   Center Pinned Stage + Left Vertical 01-02-03 Stepper
+   ========================================================================== */
+.difference-center-band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2.25rem);
+}
+
+.difference-v-stepper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 150px;
+  flex-shrink: 0;
+  z-index: 4;
+}
+
+.difference-v-line {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  background-color: rgba(21, 61, 40, 0.25);
+  z-index: 0;
+}
+
+.difference-v-dot {
+  position: relative;
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--diff-cream);
+  border: 1px solid rgba(21, 61, 40, 0.4);
+  color: var(--diff-forest);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.62rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.difference-v-dot.is-active {
+  background-color: var(--diff-terracotta);
+  border-color: var(--diff-terracotta);
+  color: #FFFFFF;
+  transform: scale(1.12);
+}
+
+.difference-v-dot:focus-visible {
+  outline: 1.5px solid var(--diff-terracotta);
+  outline-offset: 3px;
+}
+
+.difference-stage {
+  position: relative;
+  flex: 1 1 auto;
+  height: clamp(200px, 31vh, 300px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.diff-chapter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.diff-chapter.is-active {
+  pointer-events: auto;
+}
+
+.diff-chapter-2,
+.diff-chapter-3 {
+  opacity: 0;
+}
+
+.diff-composite-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  display: block;
+  mix-blend-mode: multiply;
+  will-change: transform, opacity, clip-path;
+}
+
+/* Chapter 03: QUALITY AT SOURCE Composite */
+.diff-visual-quality {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.diff-quality-wordmark {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(3.75rem, 12.5vw, 11.5rem);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  user-select: none;
+  white-space: nowrap;
+  color: var(--diff-forest);
+  background-image: var(--quality-tex);
+  background-size: cover;
+  background-position: center 88%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: contrast(1.12) saturate(1.15);
+  will-change: transform, opacity, clip-path;
+}
+
+.diff-quality-portrait {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  height: 92%;
+  width: auto;
+  aspect-ratio: 1 / 1.05;
+  border-radius: 999px 999px 12px 12px;
+  overflow: hidden;
+  box-shadow: 0 18px 36px rgba(21, 61, 40, 0.16);
+  will-change: transform, opacity;
+}
+
+.diff-quality-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+/* ==========================================================================
+   Centered Subline Rule
+   ========================================================================== */
+.difference-subline-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.35rem;
+  margin: 0.25rem 0;
+}
+
+.difference-subline-rule {
+  display: inline-block;
+  width: clamp(40px, 8vw, 110px);
+  height: 1px;
+  background-color: rgba(21, 61, 40, 0.28);
+}
+
+.difference-subline-text {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--diff-forest);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Bottom 3-Column Feature Strip
+   ========================================================================== */
+.difference-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3.5vw, 3.25rem);
+  padding-top: 0.75rem;
+}
+
+.diff-pillar {
+  display: grid;
+  grid-template-columns: minmax(110px, 44%) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.diff-pillar.is-active,
+.diff-pillar:hover {
+  opacity: 1;
+}
+
+.diff-pillar:focus-visible {
+  outline: 1.5px solid var(--diff-terracotta);
+  outline-offset: 6px;
+  border-radius: 10px;
+}
+
+.diff-pillar-thumb {
+  width: 100%;
+  aspect-ratio: 1 / 0.92;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #E7D8BE;
+}
+
+.diff-pillar-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.diff-pillar.is-active .diff-pillar-thumb img,
+.diff-pillar:hover .diff-pillar-thumb img {
+  transform: scale(1.04);
+}
+
+.diff-pillar-thumb.is-hands {
+  background: radial-gradient(circle at 50% 45%, #8D7D2E 0%, #5F5A1E 100%);
+}
+
+.diff-pillar-thumb.is-hands img {
+  transform: scale(1.85);
+  object-position: 46% 58%;
+}
+
+.diff-pillar.is-active .diff-pillar-thumb.is-hands img,
+.diff-pillar:hover .diff-pillar-thumb.is-hands img {
+  transform: scale(1.92);
+}
+
+.diff-pillar-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.diff-pillar-num {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-style: italic;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--diff-terracotta);
+  margin-bottom: 0.35rem;
+}
+
+.diff-pillar-title {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  color: var(--diff-forest);
+  text-transform: uppercase;
+}
+
+.diff-pillar-rule {
+  display: block;
+  width: 38px;
+  height: 1px;
+  background-color: rgba(164, 83, 46, 0.55);
+  margin: 0.55rem 0;
+}
+
+.diff-pillar-desc {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.78rem;
+  line-height: 1.48;
+  color: var(--diff-muted);
+}
+
+/* ==========================================================================
+   Tablet Adjustments (<= 1100px)
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .difference-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .difference-header-left {
+    padding-left: 0;
+  }
+
+  .difference-pillars {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .diff-pillar {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
+   Mobile Dedicated Composition (<= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .difference-scroll-track {
+    height: 210vh;
+  }
+
+  .difference-shell {
+    padding: 1.5rem 1.15rem;
+    gap: 1rem;
+  }
+
+  .difference-main-title {
+    font-size: 1.85rem;
+  }
+
+  .difference-header-right {
+    padding-left: 0.9rem;
+  }
+
+  .difference-header-quote {
+    font-size: 0.95rem;
+  }
+
+  .difference-v-stepper {
+    display: none;
+  }
+
+  .difference-stage {
+    height: 165px;
+  }
+
+  .diff-quality-wordmark {
+    font-size: clamp(2.85rem, 16vw, 4.25rem);
+  }
+
+  .diff-quality-portrait {
+    position: relative;
+    inset: auto;
+    margin: 0;
+    height: auto;
+    width: 115px;
+  }
+
+  .difference-subline-text {
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+  }
+
+  .difference-subline-rule {
+    width: 28px;
+  }
+
+  .difference-pillars {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.85rem;
+    scrollbar-width: none;
+  }
+
+  .difference-pillars::-webkit-scrollbar {
+    display: none;
+  }
+
+  .diff-pillar {
+    flex: 0 0 82vw;
+    scroll-snap-align: center;
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+
+  .diff-honest-note {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .diff-honest-sep {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Accessibility
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .difference-pin-stage {
+    min-height: 0;
+  }
+
+  .diff-chapter {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,314 @@
+/* ==========================================================================
+   Gau Prakruthi Naturals — Section: Animated Recipe Hero
+   "Simple Recipes, Natural Living."
+   ========================================================================== */
+
+.recipe-hero-section {
+  --recipe-ivory: #FAF4EA;
+  --recipe-green: #173D29;
+  --recipe-terracotta: #A6532E;
+  --recipe-charcoal: #39362F;
+  --recipe-gold: #C4A36B;
+
+  position: relative;
+  width: 100%;
+  background-color: var(--recipe-ivory);
+  color: var(--recipe-charcoal);
+  padding: clamp(4.5rem, 8vw, 7.5rem) clamp(1.5rem, 5vw, 4.75rem);
+  overflow: hidden;
+}
+
+.recipe-hero-container {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+/* ==========================================================================
+   Left Column: Editorial Typography
+   ========================================================================== */
+.recipe-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.recipe-eyebrow-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.recipe-eyebrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1.45rem;
+  border-radius: 4px 16px 4px 14px;
+  background: linear-gradient(90deg, #EFC46F 0%, #E8BA64 85%, rgba(232, 186, 100, 0.7) 100%);
+  box-shadow: 0 3px 12px rgba(232, 186, 100, 0.32);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #38421E;
+}
+
+.recipe-eyebrow-line {
+  display: none;
+}
+
+.recipe-hero-heading {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(2.55rem, 4.6vw, 4.35rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--recipe-green);
+  margin-bottom: 1.35rem;
+}
+
+.recipe-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.recipe-line-inner {
+  display: block;
+}
+
+.recipe-heading-accent {
+  font-style: italic;
+  color: var(--recipe-terracotta);
+}
+
+.recipe-hero-desc {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(0.98rem, 1.15vw, 1.1rem);
+  line-height: 1.65;
+  color: var(--recipe-charcoal);
+  max-width: 44ch;
+  margin-bottom: 2.15rem;
+}
+
+.recipe-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.92rem 1.85rem;
+  border: 1.5px solid var(--recipe-green);
+  border-radius: 999px;
+  color: var(--recipe-green);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.28s ease, color 0.28s ease, transform 0.28s ease;
+}
+
+.recipe-cta-arrow {
+  display: inline-block;
+  transition: transform 0.28s ease;
+}
+
+.recipe-cta-btn:hover {
+  background-color: var(--recipe-green);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.recipe-cta-btn:hover .recipe-cta-arrow {
+  transform: translateX(4px);
+}
+
+.recipe-cta-btn:focus-visible {
+  outline: 2px solid var(--recipe-terracotta);
+  outline-offset: 4px;
+}
+
+/* ==========================================================================
+   Right Column: Animated Food Composition Stage
+   ========================================================================== */
+.recipe-hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.recipe-stage {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 1.06 / 1;
+  user-select: none;
+}
+
+.recipe-shadow-img {
+  position: absolute;
+  left: 50%;
+  bottom: 4.5%;
+  width: 72%;
+  height: auto;
+  transform: translateX(-50%);
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.recipe-grain-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.recipe-bowl-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 10%;
+  width: 63%;
+  transform: translateX(-50%);
+  transform-origin: 50% 55%;
+  z-index: 3;
+  will-change: transform, opacity;
+}
+
+.recipe-bowl-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.recipe-scoop-wrap {
+  position: absolute;
+  top: -1%;
+  right: 11%;
+  width: 39%;
+  transform-origin: 70% 25%;
+  z-index: 4;
+  will-change: transform, opacity;
+}
+
+.recipe-scoop-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.recipe-leaf {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  z-index: 5;
+  will-change: transform, opacity;
+}
+
+.recipe-leaf-top {
+  top: 29%;
+  right: 15%;
+  width: 14.5%;
+}
+
+.recipe-leaf-mid {
+  top: 43%;
+  left: 19%;
+  width: 10.5%;
+}
+
+.recipe-leaf-bot {
+  bottom: 11%;
+  left: 5%;
+  width: 12.5%;
+}
+
+/* ==========================================================================
+   Tablet Adjustments (<= 1024px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .recipe-hero-container {
+    gap: 2.25rem;
+  }
+
+  .recipe-stage {
+    max-width: 480px;
+  }
+}
+
+/* ==========================================================================
+   Mobile Dedicated Layout (<= 768px)
+   Order: Heading -> Supporting Text -> Food Animation -> CTA
+   ========================================================================== */
+@media (max-width: 768px) {
+  .recipe-hero-section {
+    padding: 3.5rem 1.25rem 4rem;
+  }
+
+  .recipe-hero-container {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .recipe-hero-copy {
+    display: contents;
+  }
+
+  .recipe-eyebrow-row {
+    order: 1;
+    margin-bottom: 0.85rem;
+  }
+
+  .recipe-hero-heading {
+    order: 2;
+    font-size: clamp(2.25rem, 9.5vw, 2.85rem);
+    margin-bottom: 0.9rem;
+  }
+
+  .recipe-hero-desc {
+    order: 3;
+    font-size: 0.96rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .recipe-hero-visual {
+    order: 4;
+    margin-bottom: 1.75rem;
+  }
+
+  .recipe-stage {
+    max-width: 390px;
+  }
+
+  .recipe-hero-cta-wrap {
+    order: 5;
+    width: 100%;
+  }
+
+  .recipe-cta-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Accessibility
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .recipe-bowl-wrap,
+  .recipe-scoop-wrap,
+  .recipe-leaf {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,372 @@
+/* ==========================================================================
+   Gau Prakruthi Naturals — Shop Page
+   ========================================================================== */
+
+.shop-page-section {
+  --sp-cream: #FAF3E6;
+  --sp-card: #FFFCF6;
+  --sp-green: #173D29;
+  --sp-green-hover: #102B1D;
+  --sp-terracotta: #A5532E;
+  --sp-gold: #C4A36B;
+  --sp-body: #4A4035;
+  --sp-muted: #6E6254;
+
+  width: 100%;
+  background-color: var(--sp-cream);
+  padding: clamp(3rem, 5.5vw, 4.75rem) clamp(1.25rem, 5vw, 4.5rem) clamp(4.5rem, 7vw, 6.5rem);
+}
+
+.shop-page-container {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+}
+
+/* Header */
+.shop-page-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto clamp(2rem, 3.5vw, 2.75rem);
+}
+
+.shop-eyebrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1.45rem;
+  border-radius: 4px 16px 4px 14px;
+  background: linear-gradient(90deg, #EFC46F 0%, #E8BA64 85%, rgba(232, 186, 100, 0.7) 100%);
+  box-shadow: 0 3px 12px rgba(232, 186, 100, 0.32);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #38421E;
+  margin-bottom: 1rem;
+}
+
+.shop-page-title {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(2.45rem, 4.2vw, 3.65rem);
+  font-weight: 600;
+  line-height: 1.06;
+  color: var(--sp-green);
+  margin-bottom: 0.6rem;
+}
+
+.shop-title-accent {
+  font-style: italic;
+  color: var(--sp-terracotta);
+}
+
+.shop-page-sub {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(0.95rem, 1.08vw, 1.04rem);
+  color: var(--sp-body);
+}
+
+/* Category Pills Bar */
+.shop-categories-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 2rem;
+}
+
+.shop-cat-pill {
+  appearance: none;
+  border: 1px solid rgba(23, 61, 41, 0.16);
+  background-color: var(--sp-card);
+  color: var(--sp-green);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.62rem 1.25rem;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.shop-cat-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--sp-terracotta);
+  display: inline-flex;
+}
+
+.shop-cat-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.shop-cat-pill:hover {
+  border-color: var(--sp-green);
+  transform: translateY(-1px);
+}
+
+.shop-cat-pill.is-active {
+  background-color: var(--sp-green);
+  border-color: var(--sp-green);
+  color: #FFFFFF;
+}
+
+.shop-cat-pill.is-active .shop-cat-icon {
+  color: #EFC46F;
+}
+
+/* Toolbar */
+.shop-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0 1.35rem;
+  border-top: 1px solid rgba(196, 163, 107, 0.28);
+}
+
+.shop-count {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.88rem;
+  color: var(--sp-muted);
+  font-weight: 500;
+}
+
+.shop-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.shop-sort-label {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.84rem;
+  color: var(--sp-muted);
+}
+
+.shop-sort-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0.55rem 2.2rem 0.55rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid rgba(23, 61, 41, 0.22);
+  background-color: var(--sp-card);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23173D29' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.8rem center;
+  color: var(--sp-green);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+/* 4-Column Product Grid */
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.shop-card {
+  background-color: var(--sp-card);
+  border: 1px solid rgba(196, 163, 107, 0.35);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.shop-card.is-hidden {
+  display: none;
+}
+
+.shop-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(23, 61, 41, 0.08);
+}
+
+.shop-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 0.94;
+  background-color: #FAF0DE;
+  overflow: hidden;
+}
+
+.shop-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.shop-card:hover .shop-card-media img {
+  transform: scale(1.04);
+}
+
+.shop-wish-btn {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+  background-color: rgba(255, 252, 246, 0.82);
+  color: var(--sp-terracotta);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.shop-wish-btn:hover {
+  background-color: #FFFFFF;
+  transform: scale(1.06);
+}
+
+.shop-wish-btn.is-liked svg {
+  fill: var(--sp-terracotta);
+}
+
+.shop-card-body {
+  padding: 1.1rem 1.2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.shop-card-title {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.28rem;
+  font-weight: 600;
+  line-height: 1.22;
+  color: var(--sp-green);
+  margin-bottom: 0.55rem;
+}
+
+.shop-pack-label {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.76rem;
+  color: var(--sp-muted);
+  margin-bottom: 0.45rem;
+}
+
+.shop-pack-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.95rem;
+}
+
+.shop-pack-pill {
+  appearance: none;
+  border: 1px solid rgba(23, 61, 41, 0.24);
+  background-color: transparent;
+  color: var(--sp-green);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.shop-pack-pill.is-active {
+  background-color: var(--sp-green);
+  border-color: var(--sp-green);
+  color: #FFFFFF;
+}
+
+.shop-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin-top: auto;
+  margin-bottom: 0.9rem;
+}
+
+.shop-price {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--sp-terracotta);
+}
+
+.shop-mrp {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.84rem;
+  color: var(--sp-muted);
+  text-decoration: line-through;
+}
+
+.shop-add-btn {
+  appearance: none;
+  border: 0;
+  width: 100%;
+  height: 42px;
+  border-radius: 8px;
+  background-color: var(--sp-green);
+  color: #FFFFFF;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.shop-add-btn:hover {
+  background-color: var(--sp-green-hover);
+  transform: translateY(-1px);
+}
+
+.shop-add-btn.is-added {
+  background-color: var(--sp-terracotta);
+}
+
+/* Responsive */
+@media (max-width: 1120px) {
+  .shop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .shop-categories-bar {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 0.35rem;
+    scrollbar-width: none;
+  }
+
+  .shop-categories-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .shop-cat-pill {
+    flex-shrink: 0;
+  }
+
+  .shop-grid {
+    grid-template-columns: 1fr;
+  }
+}

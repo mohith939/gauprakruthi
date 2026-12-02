@@ -1,0 +1,258 @@
+/* ==========================================================================
+   Gau Prakruthi Naturals — Section: A Note From Nature
+   Editorial Newsletter Band Above Footer
+   ========================================================================== */
+
+.note-nature-section {
+  --note-cream: #F8F0E3;
+  --note-green: #173D29;
+  --note-green-hover: #102B1D;
+  --note-terracotta: #A5532E;
+  --note-body: #443C32;
+  --note-muted: #665B4D;
+  --note-gold: #C4A36B;
+
+  position: relative;
+  width: 100%;
+  background-color: var(--note-cream);
+  color: var(--note-body);
+  padding: clamp(4rem, 7vw, 6.25rem) clamp(1.5rem, 5vw, 4.75rem);
+  overflow: hidden;
+}
+
+.note-sunlight-wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 60% 75% at 85% 20%,
+    rgba(255, 250, 240, 0.72) 0%,
+    rgba(248, 240, 227, 0) 70%
+  );
+}
+
+.note-nature-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+/* ==========================================================================
+   Left Column: Copy & Form
+   ========================================================================== */
+.note-nature-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.note-eyebrow-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.95rem;
+  margin-bottom: 1.15rem;
+}
+
+.note-eyebrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1.45rem;
+  border-radius: 4px 16px 4px 14px;
+  background: linear-gradient(90deg, #EFC46F 0%, #E8BA64 85%, rgba(232, 186, 100, 0.7) 100%);
+  box-shadow: 0 3px 12px rgba(232, 186, 100, 0.32);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #38421E;
+}
+
+.note-eyebrow-line {
+  display: none;
+}
+
+.note-heading {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(2.45rem, 4.4vw, 4.15rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: var(--note-green);
+  margin-bottom: 1.15rem;
+}
+
+.note-heading-accent {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--note-terracotta);
+}
+
+.note-description {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(0.95rem, 1.1vw, 1.06rem);
+  line-height: 1.62;
+  color: var(--note-body);
+  max-width: 44ch;
+  margin-bottom: 1.85rem;
+}
+
+.note-form {
+  display: flex;
+  align-items: stretch;
+  gap: 0.65rem;
+  width: 100%;
+  max-width: 485px;
+  margin-bottom: 0.85rem;
+}
+
+.note-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 48px;
+  padding: 0 1.1rem;
+  border-radius: 6px;
+  border: 1px solid rgba(23, 61, 41, 0.35);
+  background-color: rgba(255, 252, 246, 0.65);
+  color: var(--note-green);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.note-input::placeholder {
+  color: var(--note-muted);
+}
+
+.note-input:focus {
+  border-color: var(--note-green);
+  background-color: #FFFFFF;
+}
+
+.note-submit-btn {
+  appearance: none;
+  border: 0;
+  height: 48px;
+  padding: 0 1.45rem;
+  border-radius: 6px;
+  background-color: var(--note-green);
+  color: #FFFFFF;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.note-submit-arrow {
+  transition: transform 0.25s ease;
+}
+
+.note-submit-btn:hover {
+  background-color: var(--note-green-hover);
+  transform: translateY(-1px);
+}
+
+.note-submit-btn:hover .note-submit-arrow {
+  transform: translateX(3px);
+}
+
+.note-micro-note {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.78rem;
+  color: var(--note-muted);
+}
+
+.note-micro-note.is-success {
+  color: var(--note-green);
+  font-weight: 600;
+}
+
+.note-micro-note.is-error {
+  color: var(--note-terracotta);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Right Column: Bowl Composition
+   ========================================================================== */
+.note-nature-visual {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.note-bowl-stage {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+}
+
+.note-bowl-shadow {
+  position: absolute;
+  left: 10%;
+  right: 8%;
+  bottom: 4%;
+  height: 36px;
+  background: radial-gradient(ellipse at center, rgba(58, 45, 28, 0.22) 0%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.note-bowl-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ==========================================================================
+   Mobile Responsive (<= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .note-nature-section {
+    padding: 3.25rem 1.25rem 3.5rem;
+  }
+
+  .note-nature-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .note-heading {
+    font-size: clamp(2.15rem, 9.5vw, 2.75rem);
+  }
+
+  .note-form {
+    flex-direction: column;
+    max-width: 100%;
+  }
+
+  .note-submit-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .note-nature-visual {
+    justify-content: center;
+  }
+
+  .note-bowl-stage {
+    max-width: 420px;
+  }
+}
