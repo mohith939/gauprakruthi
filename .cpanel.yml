@@ -1,6 +1,6 @@
 ---
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/$USER/public_html/balaji/gauprakruthi/
+    - export DEPLOYPATH=/home/$USER/balaji/gauprakruthi/
     - /bin/mkdir -p $DEPLOYPATH
     - /bin/cp -R * $DEPLOYPATH
