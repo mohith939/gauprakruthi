@@ -4,3 +4,4 @@ deployment:
     - export DEPLOYPATH=/home/sites/29a/a/a6fe9510b6/balaji/gauprakruthi/
     - /bin/mkdir -p $DEPLOYPATH
     - /bin/cp -R * $DEPLOYPATH
+    - /bin/cp -f .htaccess $DEPLOYPATH
